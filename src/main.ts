@@ -440,5 +440,5 @@ teclado.addEventListener('click', (evento: MouseEvent) => {
 
     // Lee la acción, la valida y, si es correcta, la gestiona junto a su data-valor.
     const accion = boton.dataset.accion
-    if (esAccionCalculadora(accion)) gestionarAccion(accion, boton.dataset.valor)
+    if (esAccionCalculadora(accion) && !logoArchRojo) gestionarAccion(accion, boton.dataset.valor)
 })
