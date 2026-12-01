@@ -1,7 +1,5 @@
 # Documentación detallada de la calculadora (`main.ts`)
 
-Guía para entender qué hace cada parte del código, con ejemplos completos que siguen el estado paso a paso.
-
 ## Índice
 
 1. [Visión general](#1-visión-general)
@@ -21,7 +19,6 @@ Guía para entender qué hace cada parte del código, con ejemplos completos que
 15. [gestionarAccion](#15-gestionaraccion)
 16. [El listener del teclado](#16-el-listener-del-teclado)
 17. [Trazas completas](#17-trazas-completas)
-18. [Detalles a tener en cuenta](#18-detalles-a-tener-en-cuenta)
 
 ---
 
@@ -108,10 +105,10 @@ La parte `valor is OperadorBinario` es lo que hace la magia. Después de un `if 
 
 ```ts
 function ejemplo(valor: string | undefined) {
-    seleccionarOperador(valor)           // ❌ Error de TypeScript: string | undefined no es OperadorBinario
+    seleccionarOperador(valor)           // Error de TypeScript: string | undefined no es OperadorBinario
 
     if (esOperadorBinario(valor)) {
-        seleccionarOperador(valor)       // ✅ Aquí valor ya es OperadorBinario
+        seleccionarOperador(valor)       // Aquí valor ya es OperadorBinario
     }
 }
 ```
@@ -227,7 +224,7 @@ const formatearNumero = (valor: number): string => {
 0.1 + 0.2                               // 0.30000000000000004  (feo)
 (0.1 + 0.2).toPrecision(12)             // "0.300000000000"
 Number("0.300000000000")                // 0.3
-formatearNumero(0.1 + 0.2)              // "0.3"  ✅
+formatearNumero(0.1 + 0.2)              // "0.3"
 ```
 
 | Entrada | `toPrecision(12)` | Salida de `formatearNumero` |
@@ -908,12 +905,3 @@ El mensaje de la línea pequeña permanece hasta la siguiente operación o AC.
 
 ---
 
-## 18. Detalles a tener en cuenta
-
-Observaciones sobre el comportamiento actual, por si quieres afinarlo más adelante:
-
-1. **CE justo después de un operador.** Con `8 +` en pantalla (`esperandoOperando = true`), pulsar CE pone `valorPantalla = "0"` y `esperandoOperando = false`. Si ahora pulsas `=`, calcula `8 + 0`. Es coherente (el segundo operando es 0), pero puede sorprender.
-2. **± tras un operador o un resultado.** `signo` cambia el texto de la pantalla, pero no toca `esperandoOperando`. Con `8 +` y luego ±, la pantalla muestra `-8` y el siguiente dígito la reemplaza. Tras un resultado (por ejemplo `19`), ± muestra `-19` y, si pulsas un operador, se usa `-19` como primer operando.
-3. **Sin prioridad de operadores.** Se evalúa de izquierda a derecha (traza 2), como las calculadoras básicas.
-4. **Límite de 16 cifras.** Solo afecta a lo que se *escribe*; un resultado puede ser más largo o usar notación científica (sección 6).
-5. **El estado "ampliada" vive en el HTML** (`aria-expanded`), no en una variable. Funciona bien, solo hay que recordarlo si cambias el HTML.
