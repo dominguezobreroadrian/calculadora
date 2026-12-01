@@ -76,7 +76,8 @@ botonLogoArch.addEventListener('click', () => {
     logoArch.src = logoArchRojo
         ? 'https://img.icons8.com/material-two-tone/48/FA5252/arch-linux.png'
         : 'https://img.icons8.com/material-two-tone/48/40C057/arch-linux.png' 
-    recuadroPantalla?.style.setProperty('border', `3px solid ${logoArchRojo ? 'red' : 'green'}`); 
+    recuadroPantalla?.style.setProperty('border', `3px solid ${logoArchRojo ? 'red' : 'green'}`);
+    if (logoArchRojo) borrarTodo();
 })
 
 // valorPantalla es texto porque puede contener un punto decimal mientras se escribe, por ejemplo

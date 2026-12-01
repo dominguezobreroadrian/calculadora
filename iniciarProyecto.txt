@@ -1,0 +1,3 @@
+instalar dependencias --> npm install
+iniciar servidor --> npm run dev
+ir a la url --> http://localhost:5173
